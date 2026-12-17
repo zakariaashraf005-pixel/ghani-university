@@ -15,7 +15,10 @@ interface FounderSectionProps {
 
 export function FounderLeadershipSection({ settings, onOpenPortal }: FounderSectionProps) {
   const [imgError, setImgError] = useState(false);
-  const photoSrc = settings.ownerPhotoUrl || OWNER_PORTRAIT_URL;
+  const rawPhoto = settings.ownerPhotoUrl || OWNER_PORTRAIT_URL;
+  const photoSrc = rawPhoto.startsWith("/assets/")
+    ? `${import.meta.env.BASE_URL}${rawPhoto.slice(1)}`
+    : rawPhoto;
 
   return (
     <section

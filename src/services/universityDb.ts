@@ -17,8 +17,7 @@ import { auth, db, handleFirestoreError, OperationType } from "../lib/firebase";
 import { UserProfile, UserRole } from "../context/AuthContext";
 import { LIBRARY_CATALOG, PROGRAMS } from "../data/universityData";
 
-export const OWNER_PORTRAIT_URL =
-  "/assets/aistudio/WhatsApp_Image_2026-12-01_at_2.40.04_PM_ee788d39.jpeg";
+export const OWNER_PORTRAIT_URL = `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-12-01_at_2.40.04_PM_ee788d39.jpeg`;
 
 export interface SiteSettingsDoc {
   heroBadge: string;
