@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-deep-emerald-green: #064E3B;
+  --color-royal-gold: #C9A227;
+  --color-ivory-white: #FAF9F6;
+  --color-midnight-navy: #0F172A;
+  --color-soft-gray: #F1F5F9;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+
+  --color-light-primary: #064E3B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0B513D;
+  --color-light-on-primary-container: #D1FAE5;
+  --color-light-secondary: #755B00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFEFCE;
+  --color-light-on-secondary-container: #3D2E00;
+  --color-light-tertiary: #0F172A;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #FAF9F6;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #FAF9F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F5F9;
+  --color-light-surface-container: #E2E8F0;
+  --color-light-surface-container-high: #CBD5E1;
+  --color-light-on-surface: #0F172A;
+  --color-light-on-surface-variant: #334155;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #CBD5E1;
+
+  --color-dark-primary: #95D3BA;
+  --color-dark-on-primary: #003829;
+  --color-dark-primary-container: #064E3B;
+  --color-dark-on-primary-container: #D1FAE5;
+  --color-dark-secondary: #ECC246;
+  --color-dark-on-secondary: #3D2E00;
+  --color-dark-secondary-container: #584400;
+  --color-dark-on-secondary-container: #FFEFCE;
+  --color-dark-tertiary: #38BDF8;
+  --color-dark-on-tertiary: #0F172A;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #0F172A;
+  --color-dark-on-background: #F8FAFC;
+  --color-dark-surface: #0F172A;
+  --color-dark-surface-container-lowest: #060E20;
+  --color-dark-surface-container-low: #1E293B;
+  --color-dark-surface-container: #263348;
+  --color-dark-surface-container-high: #334155;
+  --color-dark-on-surface: #F8FAFC;
+  --color-dark-on-surface-variant: #CBD5E1;
+  --color-dark-outline: #94A3B8;
+  --color-dark-outline-variant: #334155;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Raleway", system-ui, sans-serif;
+  --font-body: "Raleway", system-ui, sans-serif;
+  --font-label: "Raleway", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+  --font-arabic: "Amiri", Georgia, serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Amiri", serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 24px;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -0.75px;
+    font-weight: 700;
+  }
+  .text-display-lg-mobile {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.25px;
+    font-weight: 600;
+  }
+  .text-headline-lg-mobile {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-headline-sm {
+    font-size: 22px;
+    line-height: 30px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-lg {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0.15px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.25px;
+    font-weight: 600;
+  }
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+  }
+  .text-mono-md {
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+}
+
+.font-arabic {
+  font-family: "Amiri", Georgia, serif;
+}
+
+.font-urdu {
+  font-family: "Noto Nastaliq Urdu", "Amiri", serif;
+  line-height: 2;
+}
+
+/* Subtle Islamic 8-point geometric lattice pattern */
+.islamic-lattice {
+  background-image: radial-gradient(circle at 1px 1px, rgba(201, 162, 39, 0.16) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-motion-active {
+  animation: slowKenBurns 26s ease-in-out infinite;
+}
+
+.hero-motion-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-motion-active {
+    animation: none !important;
+  }
+}

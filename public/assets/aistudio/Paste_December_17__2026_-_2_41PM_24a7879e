@@ -1,0 +1,1003 @@
+# MASTER PROMPT — Convert Existing Ghani University Design into a Fully Functional Full-Stack Website
+
+## 1. Role and Primary Objective
+
+Act as a senior full-stack software engineer, software architect, database engineer, API developer, cybersecurity specialist, QA engineer, and DevOps engineer.
+
+The UI/UX design of Ghani University has already been completed.
+
+Your responsibility is now to convert the existing design into a complete, fully functional, secure, responsive, database-driven, and production-ready educational website.
+
+Do not simply create another design, static prototype, or demonstration website. Implement the complete frontend, backend, database, APIs, authentication, dashboards, and business logic.
+
+Every visible feature must perform its intended function.
+
+## 2. Preserve the Existing Website Design
+
+Before writing any new code, thoroughly inspect the existing project.
+
+- Understand the current folder structure.
+- Identify the existing technology stack.
+- Review all pages and components.
+- Examine the existing navigation and user flow.
+- Identify incomplete and non-functional features.
+- Check existing backend services and database connections.
+- Preserve the existing professional UI/UX design.
+- Preserve the existing color scheme, typography, branding, and layout.
+- Preserve homepage motion effects and background videos.
+- Preserve responsive layouts and animations.
+- Improve existing design only where necessary for usability, accessibility, or performance.
+
+Do not replace the completed design with a generic template.
+
+## 3. Complete Frontend Development
+
+Implement the complete frontend using clean, reusable, modular, and maintainable code.
+
+Ensure that every frontend component is connected to the appropriate backend functionality.
+
+Implement and verify:
+
+- All navigation menus
+- All buttons
+- All hyperlinks
+- All forms
+- Dropdown menus
+- Search bars
+- Filters
+- Department cards
+- Academic program cards
+- Admission buttons
+- Login and registration pages
+- Image galleries
+- Video players
+- Download buttons
+- Contact forms
+- Notifications
+- Modal windows
+- Pagination
+- Breadcrumb navigation
+- Dark and light mode
+- Language switching
+- Mobile navigation
+- User dashboards
+
+Every interactive element must work correctly.
+
+Add proper loading indicators, success messages, error messages, empty states, validation messages, and confirmation dialogs.
+
+Never leave placeholder buttons or dead links.
+
+## 4. Complete Backend Development
+
+Develop a secure, scalable, and properly structured backend.
+
+Use the existing backend technology if it is suitable. If the project does not have a backend, select an appropriate production-ready framework.
+
+Implement:
+
+- Server configuration
+- Application routing
+- Controllers
+- Service layers
+- Database models
+- Middleware
+- Authentication
+- Authorization
+- Business logic
+- Request validation
+- Error handling
+- File uploading
+- Email services
+- Notification services
+- Background tasks
+- Logging
+- API documentation
+
+Maintain a clear separation between frontend, backend, database, and business logic.
+
+Do not implement sensitive business logic exclusively in the frontend.
+
+## 5. Real Database Integration
+
+Create and connect a persistent relational database using PostgreSQL, MySQL, or the existing suitable database system.
+
+Create properly structured tables for:
+
+- Users
+- Roles
+- Permissions
+- Students
+- Parents
+- Teachers
+- Faculty
+- Departments
+- Academic programs
+- Courses
+- Subjects
+- Semesters
+- Academic sessions
+- Admissions
+- Applications
+- Uploaded documents
+- Attendance
+- Assignments
+- Examinations
+- Results
+- Fee records
+- Scholarships
+- Hifz progress
+- Tablighi activities
+- Events
+- Announcements
+- News
+- Library resources
+- Gallery
+- Notifications
+- Contact inquiries
+- Complaints
+- Appointments
+- Website settings
+- Audit logs
+
+Implement primary keys, foreign keys, indexes, constraints, transactions, migrations, and appropriate relationships.
+
+All submitted information must be stored permanently in the database.
+
+Data must remain available after refreshing the page, restarting the server, or logging out and logging in again.
+
+Do not use browser localStorage as a replacement for the main database.
+
+## 6. Authentication and Authorization
+
+Implement a complete secure authentication system.
+
+Support the following user roles:
+
+- Super Administrator
+- Administrator
+- Admission Officer
+- Department Head
+- Faculty Member
+- Teacher
+- Student
+- Parent or Guardian
+- Content Manager
+- Librarian
+- Examination Officer
+- Finance Officer
+
+Implement:
+
+- User registration
+- Secure login
+- Logout
+- Email verification
+- Forgot password
+- Password reset
+- Password hashing
+- Secure session management
+- Account activation
+- Account suspension
+- Role-based permissions
+- Protected frontend routes
+- Protected backend APIs
+- Optional two-factor authentication
+
+Each user must only access information and functionality permitted by their role.
+
+Enforce permissions on the backend, not just by hiding frontend buttons.
+
+## 7. Complete Academic Management System
+
+Support the two primary educational systems of Ghani University.
+
+### Islamic Education System
+
+- Dars-e-Nizami
+- Hifz-ul-Quran
+- Tajweed and Qira'at
+- Arabic Language
+- Islamic Studies
+- Tablighi Department
+- Religious and Character Development
+
+### Modern University Education System
+
+- BS-level academic programs
+- Semester-based education
+- Credit-hour management
+- Course registration
+- Laboratory management
+- Research activities
+- Academic projects
+
+Allow administrators to configure officially approved programs, departments, subjects, classes, semesters, and academic sessions dynamically.
+
+Do not hardcode academic information unnecessarily.
+
+## 8. Fully Functional Online Admission System
+
+Implement the complete admission workflow from application submission to final admission.
+
+The workflow must support:
+
+1. Applicant account registration.
+2. Email verification.
+3. Educational pathway selection.
+4. Academic program selection.
+5. Personal information submission.
+6. Previous educational information.
+7. Required document uploading.
+8. Application preview.
+9. Final application submission.
+10. Automatic application tracking number.
+11. Administrative application review.
+12. Eligibility verification.
+13. Interview scheduling where required.
+14. Merit list management.
+15. Admission approval or rejection.
+16. Admission offer generation.
+17. Fee challan generation.
+18. Student account activation.
+
+Application statuses should include Draft, Submitted, Under Review, Documents Required, Interview Scheduled, Approved, Rejected, and Enrolled.
+
+Applicants must be able to track their admission status through their accounts.
+
+Every status change must be recorded and reflected in the applicant dashboard.
+
+## 9. Fully Functional Student Dashboard
+
+Develop a complete student portal connected to the database.
+
+Include:
+
+- Student profile
+- Profile picture management
+- Digital student ID
+- Enrolled program
+- Current class or semester
+- Course registration
+- Attendance records
+- Academic timetable
+- Examination date sheet
+- Examination results
+- Assignment submission
+- Lecture materials
+- Fee records
+- Downloadable fee challans
+- Academic calendar
+- University announcements
+- Leave applications
+- Complaint submission
+- Notifications
+- Academic progress reports
+- Certificate requests
+- Library access
+
+Students must only be able to view their own confidential academic records.
+
+## 10. Fully Functional Faculty Dashboard
+
+Implement a complete faculty and teacher portal.
+
+Teachers must be able to:
+
+- Manage their profiles.
+- View assigned classes.
+- View assigned subjects.
+- View authorized student lists.
+- Mark and update attendance.
+- Upload lecture materials.
+- Create assignments.
+- Review student submissions.
+- Enter examination marks.
+- Generate performance reports.
+- Publish class announcements.
+- Manage class schedules.
+- Submit academic progress reports.
+
+All changes must be stored in the database and reflected in the appropriate student dashboards.
+
+## 11. Advanced Admin Dashboard
+
+Develop a powerful centralized administration dashboard.
+
+The administrator must be able to manage:
+
+- Website content
+- Homepage sections
+- Hero background videos
+- Images and banners
+- Departments
+- Academic programs
+- Faculty members
+- Student records
+- Admissions
+- Applications
+- Courses
+- Academic sessions
+- Attendance
+- Examinations
+- Results
+- Fees
+- Scholarships
+- Hifz records
+- Tablighi activities
+- News
+- Events
+- Announcements
+- Digital library
+- Gallery
+- Contact inquiries
+- Complaints
+- User accounts
+- Roles and permissions
+- Website settings
+
+Implement complete CRUD operations — Create, Read, Update, and Delete — where appropriate.
+
+Use confirmation dialogs for destructive actions and preserve historical records where required.
+
+Provide:
+
+- Real database-driven statistics
+- Interactive analytical charts
+- Advanced search
+- Filtering
+- Sorting
+- Pagination
+- PDF export
+- CSV export
+- Activity logs
+- System health monitoring
+
+Never display fabricated statistics as actual university data.
+
+## 12. Dynamic Website Content Management System
+
+Convert all important static website content into manageable dynamic content.
+
+Administrators must be able to update the following without modifying source code:
+
+- Homepage headings
+- Hero section text
+- Background videos
+- University introduction
+- Vision and mission
+- Leadership profiles
+- Faculty profiles
+- Department information
+- Program details
+- Admission requirements
+- Fee information
+- Contact information
+- News and events
+- Announcements
+- FAQs
+- Gallery images
+- Footer content
+- Social media links
+
+Implement draft, preview, publish, unpublish, and scheduled publishing functionality.
+
+Changes published by authorized administrators must appear correctly on the public website.
+
+## 13. Homepage Motion and Media Functionality
+
+Preserve and optimize the existing homepage motion design.
+
+Ensure that:
+
+- Background videos play smoothly.
+- Videos automatically loop when permitted.
+- Videos remain muted by default.
+- Images and videos load correctly.
+- Mobile devices receive optimized media.
+- Static fallback images are available.
+- Animations do not block user interactions.
+- Reduced-motion preferences are respected.
+- Media files can be updated through the admin dashboard.
+- All hero section buttons navigate to the correct pages.
+
+Do not introduce unnecessary animations that reduce website performance.
+
+## 14. Hifz-ul-Quran Management Module
+
+Develop a dedicated operational module for Hifz students and teachers.
+
+Include:
+
+- Daily Sabaq
+- Sabqi
+- Manzil
+- Surah and Juz tracking
+- Memorization progress
+- Revision schedules
+- Tajweed assessment
+- Attendance
+- Teacher remarks
+- Monthly reports
+- Student performance history
+- Authorized parent progress reports
+
+All records must be connected to individual students, assigned teachers, and relevant academic sessions.
+
+## 15. Dars-e-Nizami Management Module
+
+Develop a separate academic management system for Dars-e-Nizami.
+
+Include configurable classes such as:
+
+- Darja Ula
+- Darja Saniya
+- Darja Salisa
+- Darja Rabia
+- Darja Khamisa
+- Darja Sadisa
+- Darja Sabia
+- Darja Samina
+
+Allow administrators to configure the actual institutional class structure.
+
+Implement:
+
+- Class-wise subjects
+- Islamic textbooks
+- Teacher assignments
+- Attendance
+- Examination schedules
+- Marks management
+- Annual results
+- Academic promotion
+- Student progress reports
+- Downloadable result cards
+
+Support both internal examinations and officially configured external examination arrangements.
+
+## 16. Tablighi Department Management
+
+Implement a functional department management module.
+
+Include:
+
+- Training programs
+- Activity schedules
+- Religious lectures
+- Student participation
+- Event registration
+- Volunteer management
+- Community welfare activities
+- Attendance records
+- Activity reports
+- Department announcements
+
+Authorized department staff must be able to create, update, and manage activities.
+
+## 17. Examination and Result Management
+
+Develop a complete examination management system.
+
+Implement:
+
+- Examination creation
+- Subject selection
+- Examination scheduling
+- Date sheet generation
+- Marks entry
+- Grading configuration
+- GPA and CGPA calculations where applicable
+- Percentage calculations
+- Pass and fail status
+- Result approval
+- Result publication
+- Result correction history
+- Downloadable result cards
+- Academic transcripts
+
+Ensure all calculations follow the institution's officially configured academic rules.
+
+Results must remain private until officially published.
+
+## 18. Attendance Management
+
+Implement a real attendance management system.
+
+Support:
+
+- Daily attendance
+- Subject-wise attendance
+- Class-wise attendance
+- Present, Absent, Late, and Leave statuses
+- Attendance percentage calculation
+- Monthly reports
+- Attendance history
+- Authorized corrections
+- Low attendance alerts
+- Student and parent visibility
+
+Attendance records must be linked to the correct student, teacher, class, subject, and date.
+
+Prevent duplicate attendance records.
+
+## 19. Fee and Scholarship Management
+
+Develop a secure financial record management module.
+
+Include:
+
+- Configurable fee structures
+- Admission fees
+- Semester or annual fees
+- Fee challan generation
+- Payment record management
+- Outstanding balance
+- Payment history
+- Scholarship applications
+- Scholarship eligibility rules
+- Scholarship approval
+- Fee discounts
+- Downloadable receipts
+- Financial reports
+
+Integrate an approved payment gateway only when valid institutional credentials are available.
+
+Verify payments on the backend using authenticated provider callbacks.
+
+Never mark payments as successful based solely on a frontend action.
+
+## 20. Digital Library Functionality
+
+Implement a searchable digital library.
+
+Support:
+
+- Book management
+- Author management
+- Categories
+- Islamic educational resources
+- Academic textbooks
+- Research papers
+- Lecture notes
+- PDF documents
+- Online reading
+- Authorized downloads
+- Bookmarks
+- Reading history
+- Resource access permissions
+
+Store uploaded files securely and manage their metadata through the database.
+
+Respect copyright and institutional access policies.
+
+## 21. Real API Development and Integration
+
+Develop genuine REST APIs for all major modules.
+
+Example endpoints:
+
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/logout
+- GET /api/departments
+- GET /api/programs
+- GET /api/faculty
+- POST /api/admissions/apply
+- GET /api/admissions/status
+- GET /api/students/profile
+- GET /api/students/attendance
+- GET /api/students/results
+- GET /api/students/fees
+- POST /api/attendance
+- POST /api/results
+- GET /api/announcements
+- GET /api/events
+- GET /api/library
+- POST /api/contact
+- GET /api/admin/statistics
+
+Adapt endpoint naming to the existing architecture where appropriate.
+
+Implement:
+
+- Request validation
+- Authentication
+- Authorization
+- Consistent JSON responses
+- HTTP status codes
+- Pagination
+- Filtering
+- Rate limiting
+- Error handling
+- API versioning where appropriate
+- OpenAPI or Swagger documentation
+
+Connect every frontend feature to its corresponding backend endpoint.
+
+Do not use fake API responses, hardcoded success messages, or simulated backend functionality.
+
+## 22. Advanced Search Functionality
+
+Implement a database-connected global search system.
+
+Allow users to search:
+
+- Departments
+- Academic programs
+- Faculty members
+- News
+- Announcements
+- Events
+- Library resources
+- Public university documents
+
+Include autocomplete, search suggestions, category filters, typo tolerance where practical, and relevant search results.
+
+Ensure confidential student information never appears in public search results.
+
+## 23. AI University Assistant
+
+Implement a functional AI-powered university assistant using a supported AI API.
+
+The assistant should answer questions about:
+
+- Admissions
+- Academic programs
+- Dars-e-Nizami
+- Hifz-ul-Quran
+- Departments
+- Fee structures
+- Scholarships
+- Eligibility requirements
+- University facilities
+- Contact information
+
+Support English, Urdu, and Roman Urdu.
+
+Use approved university information as the assistant's knowledge source.
+
+Never allow the assistant to fabricate academic policies, admission deadlines, fees, affiliations, or degree recognition.
+
+If API credentials are unavailable, prepare the integration and provide configuration instructions. Clearly identify the feature as pending configuration.
+
+## 24. Notification and Communication System
+
+Develop a functional notification system.
+
+Support:
+
+- In-app notifications
+- Email notifications
+- Admission updates
+- Examination announcements
+- Result notifications
+- Fee reminders
+- Attendance alerts
+- Assignment notifications
+- Event reminders
+- Administrative announcements
+
+Provide read and unread status, notification history, user preferences, and appropriate delivery logs.
+
+Use real email or messaging providers when credentials are available.
+
+## 25. Contact and Appointment System
+
+Ensure that the contact form actually submits information to the backend.
+
+Implement:
+
+- Contact inquiry submission
+- Database storage
+- Administrative inquiry management
+- Email notification
+- Admission counseling appointments
+- Appointment scheduling
+- Appointment confirmation
+- Appointment cancellation
+- Inquiry status tracking
+
+Prevent spam and duplicate submissions.
+
+## 26. Multilingual Functionality
+
+Make the existing language switcher fully operational.
+
+Support English, Urdu, and Arabic where approved.
+
+Implement:
+
+- Complete interface translation
+- Dynamic language switching
+- Right-to-left layouts
+- Appropriate Urdu and Arabic typography
+- Translated form validation messages
+- Translated navigation menus
+- Persistent language preferences
+- Administrative translation management
+
+Ensure that switching languages does not break the website layout.
+
+## 27. Complete Responsive Functionality
+
+Test the entire website on:
+
+- Android phones
+- iPhones
+- Tablets
+- Laptops
+- Desktop computers
+- Large monitors
+- Projector displays
+
+Check screen widths from 320px to 1920px and above.
+
+Ensure:
+
+- No horizontal scrolling
+- No overlapping content
+- No broken navigation
+- No inaccessible buttons
+- No unreadable text
+- Responsive tables
+- Responsive forms
+- Responsive dashboards
+- Responsive videos and images
+- Touch-friendly interactions
+
+Do not limit responsive development to the homepage. Every page and dashboard must be responsive.
+
+## 28. Security Implementation
+
+Implement production-level security throughout the application.
+
+Protect against:
+
+- SQL injection
+- Cross-site scripting
+- Cross-site request forgery
+- Broken access control
+- Unauthorized API access
+- Brute-force attacks
+- Insecure file uploads
+- Session hijacking
+- Sensitive data exposure
+- Malicious input
+- Credential leakage
+
+Use secure password hashing, HTTPS, appropriate security headers, backend validation, rate limiting, secure cookies, and role-based permissions.
+
+Store secrets in environment variables.
+
+Never expose database passwords, API keys, authentication secrets, or confidential student information in frontend code.
+
+## 29. Performance Optimization
+
+Optimize the existing website without damaging its professional design.
+
+Implement:
+
+- Image compression
+- Video optimization
+- Lazy loading
+- Code splitting
+- Database indexing
+- Efficient database queries
+- API response optimization
+- Browser caching
+- Font optimization
+- Asset minification
+- Pagination for large datasets
+- Efficient animation rendering
+
+Aim for excellent loading performance and smooth interactions on ordinary mobile devices and slower internet connections.
+
+Measure actual performance instead of claiming unverified results.
+
+## 30. Complete Website Flow Verification
+
+Audit every user journey from beginning to end.
+
+### Visitor Flow
+
+Homepage → Educational Pathway → Department → Academic Program → Admission Information → Apply Now.
+
+### Applicant Flow
+
+Registration → Login → Application Form → Document Upload → Submission → Tracking → Admission Decision.
+
+### Student Flow
+
+Login → Dashboard → Courses → Attendance → Assignments → Results → Fee Records → Academic Support.
+
+### Teacher Flow
+
+Login → Assigned Classes → Attendance → Assignments → Marks Entry → Student Reports.
+
+### Administrator Flow
+
+Login → Dashboard → Department Management → Admission Management → Student Management → Academic Management → Website Content Management.
+
+Verify that every transition works correctly and users always understand their current location and next action.
+
+## 31. Mandatory Functional Testing
+
+Do not declare the project complete until the functionality has been tested.
+
+Perform:
+
+- Unit testing
+- Integration testing
+- API testing
+- Database testing
+- End-to-end testing
+- Authentication testing
+- Authorization testing
+- Responsive testing
+- Browser compatibility testing
+- Accessibility testing
+- Security testing
+- Performance testing
+
+Use appropriate tools such as Playwright, Cypress, Jest, Pytest, or the existing project's testing framework.
+
+Verify the following conditions:
+
+- Every button performs its intended action.
+- Every form validates and submits correctly.
+- Every API returns appropriate responses.
+- Every authorized database operation succeeds.
+- Unauthorized operations are rejected.
+- Data remains persistent after restarting the application.
+- Uploaded documents remain accessible to authorized users.
+- Student records remain private.
+- Admin updates appear on the public website.
+- Admission status updates appear in applicant accounts.
+- Teacher updates appear in student accounts.
+- No broken routes or missing pages exist.
+- No unexpected browser console errors occur.
+- No unhandled backend exceptions occur.
+
+Use fictional test accounts and records, not actual confidential student data.
+
+Fix all identified critical and high-priority issues.
+
+## 32. Real Application Execution
+
+After implementing the complete project:
+
+1. Install all required dependencies.
+2. Configure environment variables.
+3. Initialize the database.
+4. Execute database migrations.
+5. Create clearly identified development test accounts.
+6. Start the backend server.
+7. Start the frontend application.
+8. Verify frontend and backend connectivity.
+9. Open the website in a browser.
+10. Execute the complete testing suite.
+11. Test the major user workflows.
+12. Fix discovered errors.
+13. Generate a production build.
+14. Verify the production build.
+
+Do not merely provide code and assume that it works.
+
+Actually execute and test the project wherever the development environment permits.
+
+If execution is unavailable, clearly explain which checks remain unverified.
+
+## 33. Production Deployment Preparation
+
+Prepare the website for deployment on AWS EC2 or another suitable production environment.
+
+Provide:
+
+- Production build configuration
+- Environment variable template
+- Database configuration
+- Database migration commands
+- Nginx configuration where applicable
+- HTTPS configuration instructions
+- Application process management
+- Health check endpoints
+- Error logging
+- Monitoring
+- Automated backup procedures
+- Recovery instructions
+- Deployment documentation
+- Rollback instructions
+
+Keep development and production environments separate.
+
+Never deploy default test credentials or expose debugging information in production.
+
+## 34. Mandatory Implementation Rules
+
+Follow these rules strictly:
+
+- Do not redesign the entire website unnecessarily.
+- Do not remove existing working functionality.
+- Do not create static-only dashboards.
+- Do not create dummy buttons.
+- Do not create fake APIs.
+- Do not use hardcoded academic results.
+- Do not use fabricated university statistics.
+- Do not simulate successful form submissions.
+- Do not simulate successful payments.
+- Do not leave important features incomplete without reporting them.
+- Do not expose sensitive information.
+- Do not introduce unnecessary dependencies.
+- Do not overwrite existing database records without a safe migration.
+- Do not invent institutional affiliations or academic policies.
+- Do not claim functionality has been tested unless testing was actually performed.
+- Do not stop after creating a development plan.
+- Implement the actual working source code.
+
+## 35. Final Deliverables
+
+Deliver the complete project in one organized project folder.
+
+The final project must contain:
+
+1. Complete frontend source code.
+2. Complete backend source code.
+3. Database models and schema.
+4. Database migrations.
+5. Working API endpoints.
+6. API documentation.
+7. Authentication and authorization system.
+8. Admin dashboard.
+9. Student dashboard.
+10. Faculty dashboard.
+11. Parent dashboard where approved.
+12. Online admission system.
+13. Academic management modules.
+14. Content management system.
+15. Testing files.
+16. Environment variable template.
+17. Dependency configuration files.
+18. README documentation.
+19. Installation instructions.
+20. Deployment instructions.
+21. Security and performance reports.
+22. Feature verification report.
+
+## 36. Final Feature Verification Report
+
+At the end of development, provide a detailed report containing:
+
+| Feature | Implementation Status | Database Connected | API Connected | Testing Status | Remaining Issues |
+|---|---|---|---|---|---|
+| Authentication | Actual status | Actual status | Actual status | Actual status | Actual issues |
+| Admissions | Actual status | Actual status | Actual status | Actual status | Actual issues |
+| Student Portal | Actual status | Actual status | Actual status | Actual status | Actual issues |
+| Faculty Portal | Actual status | Actual status | Actual status | Actual status | Actual issues |
+| Admin Dashboard | Actual status | Actual status | Actual status | Actual status | Actual issues |
+
+Extend this report to cover every implemented module.
+
+Clearly distinguish between implemented, tested, partially implemented, awaiting credentials, and not implemented.
+
+# FINAL EXECUTION COMMAND
+
+The website design is already complete. Your task is now full-stack implementation, not another UI/UX design proposal.
+
+Inspect the existing Ghani University project and begin actual development immediately.
+
+Write all required frontend code, backend code, database models, APIs, authentication logic, administrative functionality, and integration code.
+
+Connect every page, button, form, dashboard, and interactive component to its appropriate functionality.
+
+Work systematically through all modules. Maintain an implementation checklist and continue until all achievable requirements are implemented and verified.
+
+Run the application, test all major workflows, fix discovered errors, and generate a production-ready build.
+
+Preserve the existing professional design, homepage motion, animations, branding, responsive layout, and visual identity.
+
+Do not stop at explanations, sample code, mockups, or recommendations. Make the actual changes inside the project files.
+
+Deliver the complete, organized, working Ghani University website source code with installation and deployment instructions.
+
+Clearly report any remaining limitations, missing credentials, required institutional approvals, and unverified functionality.

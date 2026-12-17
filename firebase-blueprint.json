@@ -1,0 +1,379 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with role-based access control and academic enrollment metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "admin",
+            "admission_officer",
+            "department_head",
+            "faculty",
+            "teacher",
+            "student",
+            "parent",
+            "content_manager",
+            "librarian",
+            "exam_officer",
+            "finance_officer",
+            "applicant"
+          ]
+        },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "studentIdCode": { "type": "string", "maxLength": 40 },
+        "programTitle": { "type": "string", "maxLength": 120 },
+        "classOrSemester": { "type": "string", "maxLength": 80 },
+        "linkedStudentUid": { "type": "string", "maxLength": 128 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Dynamic CMS content for homepage hero, founder/owner leadership profile, vision/mission, and contact information.",
+      "type": "object",
+      "properties": {
+        "heroBadge": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "heroTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "visionText": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "missionText": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerRole": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerMessage": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "ownerPhotoUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "contactAddress": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "contactEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "officeHours": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "published": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroTitle", "heroSubtitle", "ownerName", "ownerRole", "ownerMessage", "ownerPhotoUrl", "published", "updatedAt"]
+    },
+    "AcademicProgram": {
+      "title": "AcademicProgram",
+      "description": "Configurable Islamic Education or Modern University program managed by administrators.",
+      "type": "object",
+      "properties": {
+        "pathway": { "type": "string", "enum": ["islamic", "modern"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "durationOrCredits": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "eligibility": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "scheduleBlock": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "overview": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "tuitionFee": { "type": "number" },
+        "highlights": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pathway", "title", "subtitle", "durationOrCredits", "eligibility", "scheduleBlock", "overview", "active", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "University news, announcements, and campus events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "category": { "type": "string", "enum": ["Admission", "Academic", "Event", "Examination", "Tablighi"] },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "published", "authorUid", "createdAt", "updatedAt"]
+    },
+    "LibraryResource": {
+      "title": "LibraryResource",
+      "description": "Searchable Digital Islamic & Academic Library resource entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "author": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "collection": { "type": "string", "enum": ["Classical Tafsir & Hadith", "Dars-e-Nizami Core", "Computing & AI Journals", "Lecture Notes"] },
+        "format": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "referenceCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "resourceUrl": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "author", "collection", "format", "referenceCode", "createdAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Online admission application with tracking ID, document checklist, status workflow, and fee challan.",
+      "type": "object",
+      "properties": {
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trackingId": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "pathway": { "type": "string", "enum": ["islamic", "modern"] },
+        "programId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "programTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "priorQualification": { "type": "string", "maxLength": 160 },
+        "documentNames": { "type": "array" },
+        "scholarshipRequested": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Submitted", "Under Review", "Documents Required", "Interview Scheduled", "Approved", "Rejected", "Enrolled"]
+        },
+        "interviewWindow": { "type": "string", "maxLength": 120 },
+        "challanNo": { "type": "string", "maxLength": 40 },
+        "reviewerNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "applicantUid",
+        "trackingId",
+        "fullName",
+        "email",
+        "pathway",
+        "programId",
+        "programTitle",
+        "scholarshipRequested",
+        "status",
+        "challanNo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HifzRecord": {
+      "title": "HifzRecord",
+      "description": "Daily Hifz-ul-Quran Sabaq, Sabqi, Manzil, and Tajweed assessment log.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sessionDate": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "juzNumber": { "type": "number" },
+        "surahName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sabaq": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sabqi": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "manzil": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tajweedRating": { "type": "string", "enum": ["Excellent", "Very Good", "Satisfactory", "Needs Practice"] },
+        "remarks": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "teacherUid", "teacherName", "sessionDate", "juzNumber", "surahName", "sabaq", "sabqi", "manzil", "tajweedRating", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Class-wise and subject-wise student attendance record.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "classOrDarja": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "attendanceDate": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "status": { "type": "string", "enum": ["Present", "Absent", "Late", "Leave"] },
+        "markedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "markedByName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "courseTitle", "classOrDarja", "attendanceDate", "status", "markedByUid", "markedByName", "createdAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Dars-e-Nizami or BS semester examination result with publication lock.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "programTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "termOrDarja": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "marksObtained": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "gpa": { "type": "number" },
+        "published": { "type": "boolean" },
+        "recordedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "programTitle", "termOrDarja", "subject", "marksObtained", "totalMarks", "grade", "gpa", "published", "recordedByUid", "createdAt", "updatedAt"]
+    },
+    "AssignmentItem": {
+      "title": "AssignmentItem",
+      "description": "Course assignment or lecture material published by faculty.",
+      "type": "object",
+      "properties": {
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "classOrDarja": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "materialType": { "type": "string", "enum": ["Assignment", "Lecture Note", "Reading"] },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseTitle", "classOrDarja", "title", "description", "materialType", "teacherUid", "teacherName", "createdAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Student tuition challan, scholarship discount, and verified payment status.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "challanNo": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "term": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tuitionAmount": { "type": "number" },
+        "scholarshipDiscount": { "type": "number" },
+        "netPayable": { "type": "number" },
+        "status": { "type": "string", "enum": ["Unpaid", "Pending Verification", "Paid"] },
+        "dueDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "challanNo", "term", "tuitionAmount", "scholarshipDiscount", "netPayable", "status", "dueDate", "createdAt", "updatedAt"]
+    },
+    "TablighiActivity": {
+      "title": "TablighiActivity",
+      "description": "Tablighi & Character Development session, lecture, or community welfare drive.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Tarbiyah Gathering", "Community Welfare", "Scholarly Lecture", "Volunteer Training"] },
+        "scheduleDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "speaker": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "published": { "type": "boolean" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "scheduleDate", "location", "speaker", "description", "published", "createdByUid", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Contact message, student complaint, or admission counseling appointment.",
+      "type": "object",
+      "properties": {
+        "submittedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "inquiryType": { "type": "string", "enum": ["Inquiry", "Appointment", "Complaint", "Certificate Request"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Open", "Confirmed", "Resolved", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["submittedByUid", "inquiryType", "fullName", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scoped in-app notification for admissions, results, fees, and campus updates.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["Admission", "Academic", "Fee", "System"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "body", "category", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable institutional administrative activity log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetCollection": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetCollection", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User accounts and role assignments (strictly private to owner and admins/authorized staff)."
+    },
+    "/site_settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable CMS configuration for homepage hero, founder/owner profile, and contact info."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/AcademicProgram" },
+      "description": "Dynamic Islamic Education and Modern University programs."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "University news, notices, and event announcements."
+    },
+    "/library_resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/LibraryResource" },
+      "description": "Digital Islamic & Academic Library resources."
+    },
+    "/admissions/{applicationId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Online admission applications isolated to applicant and admissions/admin staff."
+    },
+    "/hifz_records/{recordId}": {
+      "schema": { "$ref": "#/entities/HifzRecord" },
+      "description": "Daily Hifz-ul-Quran progress records isolated to student, linked parent, teacher, and admin."
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Student attendance records isolated to student, teacher, and admin."
+    },
+    "/exam_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Examination results; visible to student only once published == true."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AssignmentItem" },
+      "description": "Course assignments and lecture materials created by faculty."
+    },
+    "/fee_records/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Student fee challans and scholarship discounts; payment status verified only by finance/admin."
+    },
+    "/tablighi_activities/{activityId}": {
+      "schema": { "$ref": "#/entities/TablighiActivity" },
+      "description": "Tablighi and character development schedules and community drives."
+    },
+    "/contact_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Contact inquiries, counseling appointments, complaints, and certificate requests."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user in-app notifications."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail of staff and administrative mutations."
+    }
+  }
+}

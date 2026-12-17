@@ -1,0 +1,6 @@
+{
+  "name": "Ghani University",
+  "description": "Ghani University — Where Islamic Wisdom Meets Modern Innovation. Dual-heritage academic portal uniting Dars-e-Nizami and Hifz-ul-Quran with BS Computer Science, AI, and Engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
