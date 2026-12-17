@@ -1,5 +1,11 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
+import {
+  onAuthStateChanged,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+  User,
+} from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from "../lib/firebase";
 
@@ -36,6 +42,7 @@ interface AuthContextValue {
   firebaseUser: User | null;
   profile: UserProfile | null;
   authReady: boolean;
+  signingIn: boolean;
   authError: string | null;
   signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
@@ -56,6 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   const syncUserProfile = async (user: User) => {
@@ -141,12 +149,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = async () => {
     setAuthError(null);
+    setSigningIn(true);
     try {
       await signInWithPopup(auth, googleProvider);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Unable to sign in with Google.";
-      setAuthError(msg);
-      throw err;
+    } catch (err: unknown) {
+      const code =
+        typeof err === "object" && err !== null && "code" in err
+          ? String((err as { code?: unknown }).code)
+          : "";
+      if (code === "auth/unauthorized-domain") {
+        const host = typeof window !== "undefined" ? window.location.hostname : "this domain";
+        setAuthError(
+          `Google Sign-In is blocked on "${host}" until you add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`
+        );
+      } else if (code === "auth/popup-blocked") {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch {
+          setAuthError("Sign-in popup was blocked by your browser. Please allow popups and try again.");
+        }
+      } else if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        setAuthError("Sign-in popup was closed before completing. Please click the button to try again.");
+      } else {
+        setAuthError(err instanceof Error ? err.message : "Unable to sign in with Google.");
+      }
+    } finally {
+      setSigningIn(false);
     }
   };
 
@@ -212,6 +241,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         firebaseUser,
         profile,
         authReady,
+        signingIn,
         authError,
         signInWithGoogle,
         logout,

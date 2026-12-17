@@ -112,6 +112,8 @@ export function PortalWorkspace({
     isStaff,
     isFaculty,
     isParent,
+    signingIn,
+    authError,
     signInWithGoogle,
     logout,
     updateOwnProfile,
@@ -348,12 +350,18 @@ export function PortalWorkspace({
             </p>
             <button
               type="button"
+              disabled={signingIn}
               onClick={() => void signInWithGoogle()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded bg-deep-emerald-green text-ivory-white border border-royal-gold font-label text-label-lg hover:bg-light-primary-container cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded bg-deep-emerald-green text-ivory-white border border-royal-gold font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 cursor-pointer"
             >
               <LogIn className="w-5 h-5 text-royal-gold" aria-hidden="true" />
-              <span>Sign In with Google</span>
+              <span>{signingIn ? "Opening Google Sign-In..." : "Sign In with Google"}</span>
             </button>
+            {authError && (
+              <div className="w-full max-w-lg p-3 rounded-lg bg-light-error/10 border border-light-error/30 text-light-error dark:text-dark-error text-body-sm text-start">
+                {authError}
+              </div>
+            )}
           </div>
         ) : (
           <>

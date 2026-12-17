@@ -171,6 +171,13 @@ export function ContactAndAppointmentsSection({
             preferredDate: preferredDate.trim(),
           }),
         });
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          setError(
+            "Guest form relay requires the Node server. Please click 'Sign in with Google to save inquiry' below to save directly to Firestore."
+          );
+          return;
+        }
         const data = await res.json();
         if (!res.ok) {
           setError(data.error || "Failed to send inquiry.");

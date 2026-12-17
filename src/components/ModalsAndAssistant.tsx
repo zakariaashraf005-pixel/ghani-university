@@ -348,7 +348,7 @@ export function AdmissionModal({
   onClose,
   onOpenPortalAdmissions,
 }: AdmissionModalProps) {
-  const { firebaseUser, profile, signInWithGoogle } = useAuth();
+  const { firebaseUser, profile, signingIn, authError, signInWithGoogle } = useAuth();
   const list = availablePrograms.length > 0 ? availablePrograms : PROGRAMS;
   const defaultProgram = list.find((p) => p.id === initialProgramId) || list[0];
 
@@ -469,12 +469,18 @@ export function AdmissionModal({
             </p>
             <button
               type="button"
+              disabled={signingIn}
               onClick={() => void signInWithGoogle()}
-              className="inline-flex items-center gap-2 px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer"
+              className="inline-flex items-center gap-2 px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 cursor-pointer"
             >
               <LogIn className="w-4 h-4" aria-hidden="true" />
-              <span>Continue with Google Sign-In</span>
+              <span>{signingIn ? "Opening Google Sign-In..." : "Continue with Google Sign-In"}</span>
             </button>
+            {authError && (
+              <div className="w-full max-w-md p-3 rounded-lg bg-light-error/10 border border-light-error/30 text-light-error dark:text-dark-error text-body-sm text-start">
+                {authError}
+              </div>
+            )}
           </div>
         ) : step === "receipt" && receipt ? (
           <div className="p-gutter-lg flex flex-col gap-gutter-md text-light-on-surface dark:text-dark-on-surface">
@@ -962,6 +968,13 @@ export function AiAssistantWidget() {
           history: messages,
         }),
       });
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        setError(
+          "The live AI Assistant backend requires the Node server (available on the AI Studio published app). All portals, admissions, Hifz logs, and Firebase features work directly here."
+        );
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Unable to reach the assistant right now.");
